@@ -1,0 +1,30 @@
+@model BlogApp.Controllers.AccountController.LoginViewModel
+
+@{
+	ViewData["Title"] = "Вход";
+}
+
+<div class="card" style="max-width: 450px;">
+	<div class="card-header">
+		<h2 class="h5 mb-0">Вход</h2>
+	</div>
+	<div class="card-body">
+		<form asp-action="Login" method="post">
+		<div class="mb-3">
+			<label asp-for="UserName" class="form-label"></label>
+			<input asp-for="UserName" class="form-control" />
+			<span asp-validation-for="UserName" class="text-danger"></span>
+		</div>
+		<div class="mb-3">
+			<label asp-for="Password" class="form-label"></label>
+			<input asp-for="Password" class="form-control" />
+			<span asp-validation-for="Password" class="text-danger"></span>
+		</div>
+		<button type="submit" class="btn btn-primary">Войти</button>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

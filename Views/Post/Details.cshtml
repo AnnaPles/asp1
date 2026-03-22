@@ -1,0 +1,60 @@
+@model BlogApp.Models.Post
+
+@{
+	ViewData["Title"] = "Пост";
+}
+
+<h2>@Model.Title</h2>
+<p>Автор: @Model.Author?.UserName | Дата: @Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</p>
+<p>@Html.Raw(Model.Content.Replace("\n", "<br />"))</p>
+<p>Теги: @string.Join(", ", Model.PostTags.Select(pt => pt.Tag.Name))</p>
+<p>Приватный: @(Model.IsPrivate ? "Да" : "Нет"), Комментарии: @(Model.CommentsEnabled ? "Включены" : "Выключены")</p>
+
+@if (User.Identity.IsAuthenticated && Model.AuthorId ==
+int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier).Value))
+{
+	<p>
+		<a class="btn btn-warning" asp-action="Edit" asp-route-id="@Model.Id">Редактировать</a>
+	</p>
+}
+
+<h4>Комментарии</h4>
+@if (!Model.CommentsEnabled)
+{
+	<p>Комментирование отключено.</p>
+}
+else
+{
+	<form asp-controller="Comment" asp-action="Create" method="post" class="mb-3">
+		<input type="hidden" name="postId" value="@Model.Id" />
+		<div class="mb-3">
+			<textarea name="content" class="form-control" rows="3" placeholder="Написать комментарий..."></textarea>
+		</div>
+		<button type="submit" class="btn btn-primary">Добавить комментарий</button>
+	</form>
+}
+
+@if (!Model.Comments.Any())
+{
+	<p>Нет комментариев</p>
+}
+else
+{
+	<ul class="list-group">
+		@foreach (var comment in Model.Comments.OrderByDescending(c => c.CreatedAt))
+		{
+			<li class="list-group-item">
+				<strong>@comment.Author?.UserName</strong> @comment.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+				<p>@comment.Content</p>
+				@if (User.Identity.IsAuthenticated && comment.AuthorId ==
+										int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier).Value))
+				{
+					<form asp-controller="Comment" asp-action="Delete" method="post" class="d-inline">
+						<input type="hidden" name="id" value="@comment.Id" />
+						<button class="btn btn-sm btn-danger">Удалить</button>
+					</form>
+				}
+			</li>
+		}
+	</ul>
+}

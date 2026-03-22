@@ -1,0 +1,52 @@
+@model BlogApp.Controllers.PostController.CreatePostViewModel
+
+@{
+	ViewData["Title"] = "Новый пост";
+	var tags = ViewBag.Tags as List<BlogApp.Models.Tag>;
+}
+
+<div class="card">
+	<div class="card-header">
+		<h2 class="h5 mb-0">Создать пост</h2>
+	</div>
+	<div class="card-body">
+		<form asp-action="Create" method="post">
+	<div class="mb-3">
+		<label asp-for="Title" class="form-label"></label>
+		<input asp-for="Title" class="form-control" />
+		<span asp-validation-for="Title" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Content" class="form-label"></label>
+		<textarea asp-for="Content" class="form-control" rows="6"></textarea>
+		<span asp-validation-for="Content" class="text-danger"></span>
+	</div>
+	<div class="mb-3 form-check">
+		<input asp-for="IsPrivate" class="form-check-input" />
+		<label asp-for="IsPrivate" class="form-check-label"></label>
+	</div>
+	<div class="mb-3 form-check">
+		<input asp-for="CommentsEnabled" class="form-check-input" />
+		<label asp-for="CommentsEnabled" class="form-check-label"></label>
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Теги</label>
+		<select asp-for="TagIds" class="form-control" multiple size="5">
+			@if (tags != null)
+			{
+				@foreach (var tag in tags)
+				{
+					<option value="@tag.Id">@tag.Name</option>
+				}
+			}
+		</select>
+		<span class="form-hint">Выберите теги (можно выбрать несколько, удерживая Ctrl)</span>
+	</div>
+		<button type="submit" class="btn btn-primary">Сохранить</button>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

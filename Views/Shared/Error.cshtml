@@ -1,0 +1,26 @@
+﻿@model BlogApp.Models.ErrorViewModel
+@{
+	ViewData["Title"] = "Ошибка";
+}
+
+<h1 class="text-danger">Ошибка.</h1>
+<h2 class="text-danger">При обработке вашего запроса произошла ошибка.</h2>
+
+@if (Model.ShowRequestId)
+{
+	<p>
+		<strong>ID запроса:</strong> <code>@Model.RequestId</code>
+	</p>
+}
+
+<h3>Режим разработки</h3>
+<p>
+	Переключение на среду <strong>Development</strong> отобразит более подробную информацию об ошибке.
+</p>
+<p>
+	<strong>Режим разработки не должен быть включен в развёрнутых приложениях.</strong>
+	Это может привести к отображению конфиденциальной информации пользователям.
+	Для локальной отладки включите режим <strong>Development</strong>, установив переменную окружения
+	<strong>ASPNETCORE_ENVIRONMENT</strong> в значение <strong>Development</strong>
+	и перезапустив приложение.
+</p>

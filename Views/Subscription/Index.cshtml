@@ -1,0 +1,42 @@
+@{
+	ViewData["Title"] = "Подписки";
+	var following = ViewBag.Following as List<BlogApp.Models.Subscription>;
+	var followers = ViewBag.Followers as List<BlogApp.Models.Subscription>;
+}
+
+<h2>Подписки</h2>
+<h4>Вы подписаны</h4>
+@if (following?.Any() != true)
+{
+	<p>Нет подписок</p>
+}
+else
+{
+	<ul class="list-group mb-3">
+		@foreach (var sub in following)
+		{
+			<li class="list-group-item d-flex justify-content-between align-items-center">
+				@sub.Followed.UserName
+				<form asp-action="Unfollow" method="post">
+					<input type="hidden" name="followedId" value="@sub.FollowedId" />
+					<button class="btn btn-sm btn-danger">Отписаться</button>
+				</form>
+			</li>
+		}
+	</ul>
+}
+
+<h4>Ваши подписчики</h4>
+@if (followers?.Any() != true)
+{
+	<p>Нет подписчиков</p>
+}
+else
+{
+	<ul class="list-group">
+		@foreach (var sub in followers)
+		{
+			<li class="list-group-item">@sub.Follower.UserName</li>
+		}
+	</ul>
+}

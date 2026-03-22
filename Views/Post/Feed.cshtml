@@ -1,0 +1,22 @@
+@model IEnumerable<BlogApp.Models.Post>
+@{
+	ViewData["Title"] = "Лента";
+}
+
+<h2>Лента подписок</h2>
+@if (!Model.Any())
+{
+	<p>Пока нет постов в вашей ленте. Подпишитесь на авторов.</p>
+}
+else
+{
+	<div class="list-group">
+		@foreach (var post in Model)
+		{
+			<a class="list-group-item list-group-item-action" asp-action="Details" asp-route-id="@post.Id">
+				<h5>@post.Title</h5>
+				<div>@post.Author?.UserName — @post.CreatedAt.ToLocalTime()</div>
+			</a>
+		}
+	</div>
+}
